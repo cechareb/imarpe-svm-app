@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # Backend FastAPI
+  backend:
+    build:
+      context: ./imarpeApp-backend
+      dockerfile: Dockerfile
+    container_name: imarpeApp-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - sqlite_data:/app/data
+      - uploads_data:/app/uploads
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - imarpe-network
+
+  # Frontend Angular + Nginx
+  frontend:
+    build:
+      context: ./imarpe-svm
+      dockerfile: Dockerfile
+    container_name: imarpe-svm
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - imarpe-network
+
+volumes:
+  sqlite_data:
+    driver: local
+  uploads_data:
+    driver: local
+
+networks:
+  imarpe-network:
+    driver: bridge

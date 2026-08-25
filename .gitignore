@@ -1,0 +1,37 @@
+# Crear .gitignore en la raíz
+cat > .gitignore << 'EOF'
+# Node.js
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.env
+
+# SQLite
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads
+uploads/
+
+# Docker
+.dockerignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+EOF

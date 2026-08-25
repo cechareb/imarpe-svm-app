@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pandas
+numpy
+scikit-learn
+openpyxl
+python-multipart
+python-jose[cryptography]
+bcrypt
+cvxpy
+osqp
+
+# NOTA: ECOS fue retirado de cvxpy >= 1.6. Los algoritmos SVM1-SVM5 usaban
+# solver=cp.ECOS; el script patch_algorithms.py los adapta para usar
+# CLARABEL (incluido con cvxpy) con fallback automatico. No instalar ecos.
